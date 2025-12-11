@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Three Paragraphs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* ====== Reset / Base ====== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffe4f2, #ffd7ef, #ffeef7);
+      padding: 1.5rem;
+    }
+
+    /* ====== Card Layout ====== */
+    .card {
+      background: #fff7fb;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      max-width: 480px;
+      width: 100%;
+      padding: 2rem 2.2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 182, 210, 0.7);
+    }
+
+    .card-header {
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 192, 203, 0.25);
+      color: #b8577a;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: #b23b73;
+    }
+
+    p.subtitle {
+      font-size: 0.95rem;
+      color: #a26685;
+    }
+
+    /* ====== Paragraphs ====== */
+    .paragraphs {
+      margin: 1.7rem 0 1.4rem;
+      text-align: left;
+    }
+
+    .paragraph {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #6e3f56;
+      margin-bottom: 1rem;
+      opacity: 0;
+      display: none;              /* hide by default */
+      transform: translateY(6px);
+      transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+      background: #ffeaf4;
+      border-radius: 12px;
+      padding: 0 0.75rem;
+      border-left: 3px solid rgba(255, 171, 199, 0.9);
+    }
+
+    .paragraph.visible {
+      opacity: 1;
+      display: block;             /* show when visible */
+      transform: translateY(0);
+      padding: 0.75rem 0.9rem;
+    }
+
+    /* ====== Button ====== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffb6d1, #ff9fcb);
+      color: #5a1332;
+      box-shadow: 0 8px 18px rgba(255, 143, 190, 0.6);
+      transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        filter 0.12s ease,
+        opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(255, 143, 190, 0.7);
+      filter: brightness(1.03);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 4px 10px rgba(255, 143, 190, 0.55);
+    }
+
+    .btn:disabled {
+      cursor: default;
+      opacity: 0.6;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn span.icon {
+      font-size: 1rem;
+    }
+
+    /* ====== Image Reveal ====== */
+    .image-wrapper {
+      margin-top: 1.4rem;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transform: translateY(8px);
+      transition:
+        opacity 0.4s ease,
+        max-height 0.5s ease,
+        transform 0.4s ease;
+    }
+
+    .image-wrapper.visible {
+      opacity: 1;
+      max-height: 500px;
+      transform: translateY(0);
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      border: 2px solid rgba(255, 171, 199, 0.8);
+    }
+
+    .image-caption {
+      font-size: 0.85rem;
+      color: #91506c;
+      margin-top: 0.4rem;
+    }
+
+    /* Small screens */
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.6rem 1.4rem;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="tag">For you my darling🤍</div>
+      <h1>Forgiveness - By Zakria [NERD] </h1>
+      <p class="subtitle">Read each part and press the button to reveal DA NEXT ONEEE 🤍</p>
+    </div>
+
+    <div class="paragraphs">
+      <p class="paragraph visible" id="para-1">
+        Darling I am pleading for your forgiveness, there is nothing I want more than your forgiveness, you mean everything to me poop, you're my world, my life, my soul, my love, darling this opportunity will not be wasted, darling all the 207 bones in my body are pleading for forgiveness, I don't want to be put through anymore torture poop it has been so hard, I want you darling, I want us, I want this, Your forgiveness would mean the world to me poop, We are both going to be watering this plant darling 💧🌱 Thank you for taking the time to hear me out poop and read this 🤍
+      </p>
+
+      <p class="paragraph" id="para-2">
+        Darling you are the prettiest girl to walk this earth, Allah took extra care when making you poop, you are a gift sent from the heavens poop, Darling the light that glistens off your perfect and pretty eyes could light up a whole room, your gorgeoous smile is my favourite sight darling, I'm so jealous poop, of the sun that gets to kiss your skin every morning, the clothes that get to wrap around you and hold you. Poopsicle I love everything about you, from your eyes darling, that smile, your nose, your lips, and even the non-physical attributes too poop. How kind you are, loving, undestanding, forgiving and how gentle you are with me and my heart poop, Darling you deserve the world and I am going to give it to you poop, princess treatement, everything darling, It's what you deserve poopdigloop 🤍
+      </p>
+
+      <p class="paragraph" id="para-3">
+        Darling I will not let this happen again, no more spreading myself thin poop, none of that, it isn't fair on you poop and it's not right, it's not what you deserve, full 100% undivided attention is what you deserve darling, and that is what I'm going to give to you. In order to stop this from happening again poop I will do the following, owning what I'm doing, if it involves poop, then my attention is on poop, not on some shitty game or whatever else I could be doing, Poop deserves my undivided attention and I'm going to give it, Darling nothing more, nothing less. Poop is my priority, nothing else matters, all the other things don't come anywhere near Poopsicle. Darling you come first, in every single aspect of my life, I would take a bullet for you darling 🤍. 
+      </p>
+    </div>
+
+    <button class="btn" id="next-btn">
+      <span id="btn-text">I’ve read this, show me more</span>
+      <span class="icon">➜</span>
+    </button>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    const paragraphs = [
+      document.getElementById("para-1"),
+      document.getElementById("para-2"),
+      document.getElementById("para-3"),
+    ];
+
+    const nextBtn = document.getElementById("next-btn");
+    const btnText = document.getElementById("btn-text");
+
+    let currentIndex = 0; // index of last visible paragraph (0-based)
+
+    nextBtn.addEventListener("click", function () {
+      if (currentIndex < paragraphs.length - 1) {
+        // Reveal the next paragraph
+        currentIndex++;
+        paragraphs[currentIndex].classList.add("visible");
+
+        // If the next click will be the final action, update button text
+        if (currentIndex === paragraphs.length - 1) {
+          btnText.textContent = "Click here for surprise";
+        }
+      } else {
+        // All three paragraphs read – go to next page
+        window.location.href = "bakeup.html"; // redirect to bakeup.html
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
